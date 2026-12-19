@@ -30,7 +30,7 @@ My research focuses on co-creation and the lived experience of prototyping. I pl
 
 - Research into tangible ways for young children to engage with photo archives ([IDC'26 - Pictorial](https://tommydylan.co.uk/files/assets/photo-things-pictorial.pdf)) in relation to life story work (2025–present)
 - PhD supervision: Freya Wright, examining how costume design can support attachment in adopted children (2024–present)
-- Teaching in Product Design at Northumbria University, with a focus on creative technology (ongoing)
+- Teaching in Product Design at Northumbria University, with a focus on creative technology ([student work](https://designforindustry.online/)) (ongoing)
 
 <div class="ongoing-work">
 
