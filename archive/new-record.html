@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>New Archive Record</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <style>
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont,
+                   "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      max-width: 42rem;
+      margin: 3rem auto;
+      padding: 0 1.5rem;
+      line-height: 1.6;
+      color: #111;
+    }
+
+    h1 {
+      font-size: 1.6rem;
+      margin-bottom: 1.5rem;
+    }
+
+    label {
+      display: block;
+      margin-top: 1.2rem;
+      font-weight: 500;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      font-size: 1rem;
+      padding: 0.4rem;
+      margin-top: 0.3rem;
+    }
+
+    textarea {
+      min-height: 5rem;
+    }
+
+    .hint {
+      font-size: 0.85rem;
+      color: #666;
+    }
+
+    button {
+      margin-top: 2rem;
+      padding: 0.6rem 1.2rem;
+      font-size: 1rem;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>Create new archive record</h1>
+
+<label>
+  Title *
+  <input id="title">
+</label>
+
+<label>
+  Type *
+  <select id="type">
+    <option value="">—</option>
+    <option value="paper">paper</option>
+    <option value="pictorial">pictorial</option>
+    <option value="portfolio">portfolio</option>
+    <option value="artefact">artefact</option>
+  </select>
+</label>
+
+<label>
+  Year *
+  <input id="year" type="number">
+</label>
+
+<label>
+  Period
+  <input id="period" placeholder="e.g. 2018–2020">
+</label>
+
+<label>
+  Notes
+  <textarea id="notes"></textarea>
+</label>
+
+<label>
+  Projects (one per line)
+  <textarea id="projects"></textarea>
+</label>
+
+<label>
+  Additional dissemination (one per line)
+  <textarea id="dissemination"></textarea>
+</label>
+
+<label>
+  Related records (IDs, one per line)
+  <textarea id="related"></textarea>
+  <div class="hint">Use filenames without .md</div>
+</label>
+
+<label>
+  Assets (paths, one per line)
+  <textarea id="assets"></textarea>
+</label>
+
+<label>
+  External links (label | url, one per line)
+  <textarea id="links"></textarea>
+  <div class="hint">Example: ACM Digital Library | https://…</div>
+</label>
+
+<button onclick="generate()">Download Markdown</button>
+
+<script>
+function generate() {
+  const title = val('title');
+  const type = val('type');
+  const year = val('year');
+
+  if (!title || !type || !year) {
+    alert('Title, type, and year are required.');
+    return;
+  }
+
+  let md = '---\n';
+  md += `title: ${title}\n`;
+  md += `type: ${type}\n`;
+  md += `year: ${year}\n`;
+
+  md = addField(md, 'period', val('period'));
+  md = addBlock(md, 'notes', val('notes'));
+  md = addList(md, 'projects', lines('projects'));
+  md = addList(md, 'additional-dissemination', lines('dissemination'));
+  md = addList(md, 'related-records', lines('related'));
+  md = addList(md, 'assets', lines('assets'));
+  md = addLinks(md, lines('links'));
+
+  md += '---\n\n';
+
+  const filename = `${slugify(title)}-${type}.md`;
+  download(md, filename);
+}
+
+function val(id) {
+  return document.getElementById(id).value.trim();
+}
+
+function lines(id) {
+  return val(id).split('\n').map(l => l.trim()).filter(Boolean);
+}
+
+function addField(md, key, value) {
+  if (value) md += `${key}: ${value}\n`;
+  return md;
+}
+
+function addBlock(md, key, value) {
+  if (!value) return md;
+  md += `\n${key}: >\n`;
+  value.split('\n').forEach(l => md += `  ${l}\n`);
+  return md;
+}
+
+function addList(md, key, items) {
+  if (!items.length) return md;
+  md += `\n${key}:\n`;
+  items.forEach(i => md += `  - ${i}\n`);
+  return md;
+}
+
+function addLinks(md, items) {
+  if (!items.length) return md;
+  md += `\nlinks:\n`;
+  items.forEach(l => {
+    const parts = l.split('|').map(s => s.trim());
+    if (parts.length === 2) {
+      md += `  - label: ${parts[0]}\n    url: ${parts[1]}\n`;
+    }
+  });
+  return md;
+}
+
+function slugify(str) {
+  return str.toLowerCase()
+            .replace(/[^\w\s-]/g, '')
+            .replace(/\s+/g, '-');
+}
+
+function download(text, filename) {
+  const blob = new Blob([text], { type: 'text/markdown' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
+}
+</script>
+
+</body>
+</html>

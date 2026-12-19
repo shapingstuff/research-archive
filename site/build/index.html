@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <title>Tommy Dylan - Design & Research Archive</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <style>
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      max-width: 46rem;
+      margin: 5rem auto;
+      padding: 0 2rem;
+      color: #111;
+      line-height: 1.65;
+      background-color: #fafafa;
+      background-image:
+        linear-gradient(rgba(0, 0, 0, 0.01) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 0, 0, 0.01) 1px, transparent 1px);
+      background-size: 8px 8px;
+    }
+
+    /* Headings */
+
+    h1 {
+      font-size: 1.9rem;
+      font-weight: 500;
+      margin: 0;
+      letter-spacing: -0.01em;
+      padding-bottom: 0.25rem;
+      border-bottom: 1px solid #e0e0e0;
+    }
+
+    .meta {
+      display: block;
+      margin-top: 0.5rem;
+      margin-bottom: 2.5rem;
+      font-size: 0.85rem;
+      line-height: 1.4;
+      color: #777;
+      letter-spacing: 0.04em;
+      text-transform: lowercase;
+    }
+
+    h2 {
+      font-size: 1rem;
+      font-weight: 500;
+      margin: 3rem 0 0.75rem 0;
+      color: #555;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    h3 {
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-top: 2.5rem;
+      margin-bottom: 0.25rem;
+      color: #777;
+      letter-spacing: 0.02em;
+    }
+
+    h2+h3 {
+      margin-top: 1.25rem;
+    }
+
+    h2+ul {
+      list-style: disc;
+      padding-left: 1.2rem;
+      margin-top: 0.75rem;
+    }
+
+    h2+ul li {
+      margin: 0.4rem 0;
+    }
+
+    /* Paragraphs */
+
+    p {
+      margin: 0.6rem 0 0.9rem 0;
+    }
+
+    hr {
+      border: none;
+      border-top: 1px solid #e0e0e0;
+      margin: 3rem 0;
+    }
+
+    /* Lists as quiet records */
+
+    ul {
+      list-style: none;
+      padding-left: 0;
+      margin: 0.75rem 0 1.5rem 0;
+    }
+
+    li {
+      margin: 0.35rem 0;
+    }
+
+    li::marker {
+      color: #c0c0c0;
+      font-size: 0.85em;
+    }
+
+    /* Links */
+
+    a {
+      color: inherit;
+      text-decoration: none;
+      border-bottom: 1px solid #ddd;
+    }
+
+    a:hover {
+      border-bottom-color: #999;
+    }
+
+    /* Subtle separation for long pages */
+
+    section {
+      margin-bottom: 3rem;
+    }
+
+    .ongoing-work {
+      margin: 2rem 0;
+    }
+
+    .work-display img,
+    .ongoing-work img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .work-display img,
+    .ongoing-work img,
+    .gallery img {
+      /*border: 2px solid rgba(0, 0, 0, 0.18); */
+      background: #fff;
+    }
+
+    .work-display video,
+    .gallery video {
+      width: 100%;
+      height: auto;
+      display: block;
+      /* border: 2px solid rgba(0, 0, 0, 0.18); */
+      background: #fff;
+    }
+
+    .work-caption {
+      margin-top: 0.75rem;
+      font-size: 0.95rem;
+      color: #444;
+    }
+
+    .work-caption em {
+      display: block;
+      font-style: normal;
+      font-weight: 500;
+      margin-bottom: 0.25rem;
+    }
+
+    #work-media {
+      transition: opacity 0.5s ease;
+      aspect-ratio: 1000 / 667;
+      background: #f0f0f0;
+    }
+
+    #work-media.fade-out {
+      opacity: 0;
+    }
+
+    #work-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gallery {
+      margin: 2rem 0;
+    }
+
+    .gallery img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Controls below image */
+    .gallery-controls {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 0.5rem;
+    }
+
+    /* Arrow buttons */
+    .gallery-controls button {
+      background: none;
+      border: none;
+      font-size: 1.2rem;
+      cursor: pointer;
+      color: #777;
+      padding: 0;
+    }
+
+    .gallery-controls button:hover {
+      color: #111;
+    }
+
+    .profile-wrap {
+      float: right;
+      margin: 0.25rem 0 1rem 1.5rem;
+    }
+
+    .profile {
+      width: 160px;
+      display: block;
+      opacity: 0.9;
+    }
+  </style>
+</head>
+
+<body>
+  <h1 id="tommy-dylan">Tommy Dylan</h1>
+  <div class="meta">
+  <p>design &amp; research archive · last updated 26 Jun 2026</p>
+  </div>
+  <h2 id="about-me">About Me</h2>
+  <p>I am Thomas Dylan (Tommy), an Assistant Professor in Product Design
+  at Northumbria University, Newcastle. My research is grounded in
+  hands-on experimentation with embedded and networked technologies,
+  using interactive artefacts as a means of inquiry.</p>
+  <p>I work primarily through Research through Design in the Field,
+  combining ethnographic methods with the development of research
+  prototypes that respond to questions emerging from specific social
+  contexts. This approach informs both my research and teaching, where
+  design-led exploration is used to support engagement with emerging
+  technologies.</p>
+  <p>My research focuses on co-creation and the lived experience of
+  prototyping. I place high value on working directly with participants,
+  using hands-on experimentation to understand how design artefacts
+  function and gain meaning within everyday life.</p>
+  <p><em>This site serves as an introduction to my work and a working
+  archive of practice. A full list of publications is available on <a
+  href="https://scholar.google.com/citations?user=RjRLq9MAAAAJ&amp;hl=en">Google
+  Scholar</a>.</em></p>
+  <span id="email-link"></span>
+  <script>
+    (function() {
+      var u = "thomas.dylan", d = "northumbria.ac.uk";
+      var el = document.getElementById("email-link");
+      if (el) {
+        el.innerHTML = '<a href="mailto:' + u + '@' + d + '">' + u + '@' + d + '</a>';
+      }
+    })();
+  </script>
+  <hr />
+  <h2 id="ongoing-work">Ongoing Work</h2>
+  <ul>
+  <li>Research into tangible ways for young children to engage with
+  photo archives (<a
+  href="https://tommydylan.co.uk/files/assets/photo-things-pictorial.pdf">IDC’26
+  - Pictorial</a>) in relation to life story work (2025–present)</li>
+  <li>PhD supervision: Freya Wright, examining how costume design can
+  support attachment in adopted children (2024–present)</li>
+  <li>Teaching in Product Design at Northumbria University, with a focus
+  on creative technology (ongoing)</li>
+  </ul>
+  <div class="ongoing-work">
+  <div class="work-display">
+  <div id="work-media">
+
+  </div>
+  <div id="work-caption" class="work-caption">
+
+  </div>
+  </div>
+  <div class="gallery-controls">
+  <button class="prev">
+  ←
+  </button>
+  <button class="next">
+  →
+  </button>
+  </div>
+  </div>
+  <hr />
+  <h2 id="archive">Archive</h2>
+  <ul>
+  <li>2025 · <a href="photo-things-v1.html">PhotoThings (Version
+  1)</a></li>
+  <li>2023 · <a href="connected-shelf.html">Connected Shelf</a></li>
+  <li>2022 · <a href="communicative-openess-interview.html">Life Story
+  Book Study</a></li>
+  <li>2020 · <a href="radio-tuner-thing.html">Radio-Tuner-Thing</a></li>
+  <li>2020 · <a href="lanterns.html">Play Lanterns</a></li>
+  <li>2019 · <a href="play-poles.html">Play Poles</a></li>
+  <li>2019 · <a href="construction-kit.html">Outdoor IoT Construction
+  Kit</a></li>
+  <li>2018 · <a href="pilchuck-glass-school.html">Interactive Glass
+  Workshop, Pilchuck Glass School</a></li>
+  <li>2017 · <a href="wireless-speaker.html">Wireless Speaker</a></li>
+  <li>2017 · <a href="dream-machine.html">Dream Machine</a></li>
+  <li>2016 · <a href="photo-scrabble.html">Photo Scrabbler</a></li>
+  <li>2016 · <a href="paper-street-view.html">Paper Street View</a></li>
+  <li>2013 · <a href="digital-teaware.html">Interactive Teaware</a></li>
+  <li>2012 · <a href="photobot.html">PhotoBot</a></li>
+  <li>2012 · <a href="ma-project-book.html">Iterative
+  Deployment</a></li>
+  <li>2009 · <a href="aide-memoire.html">Aide Mémoire</a></li>
+  <li>2007 · <a href="talking-memories.html">Talking Memories</a></li>
+  <li>2006 · <a href="cable-lamp.html">Cable Lamp</a></li>
+  </ul>
+  <hr />
+  <h2 id="log">Log</h2>
+  <h3 id="section">25-06-2026</h3>
+  <p>Presented <em>Photo Things</em> at Interaction Design for Children
+  (IDC 2026) in Brighton.</p>
+  <h3 id="section-1">24-06-2026</h3>
+  <p>Awarded best pictorial for <em>Photo Things</em> at Interaction
+  Design for Children (IDC 2026) in Brighton.</p>
+  <h3 id="section-2">11-06-2026</h3>
+  <p>Accepted to participate in the EPSRC Green+ Network Sandpit.</p>
+  <h3 id="section-3">25-03-2026</h3>
+  <p>Pictorial on the design of <em>Photo Things</em> accepted to
+  Interaction Design for Children (IDC 2026).</p>
+  <h3 id="section-4">05-03-2026</h3>
+  <p>Programme Chair for Demos, SportsHCI.</p>
+  <h3 id="section-5">01-02-2026</h3>
+  <p>Associate Chair, Research through Design track, Designing
+  Interactive Systems (DIS 2026).</p>
+  <h3 id="section-6">28-01-2026</h3>
+  <p>Submitted pictorial on the design of <em>Photo Things</em> to
+  Interaction Design for Children (IDC 2026).</p>
+  <h3 id="section-7">26-01-2026</h3>
+  <p>Published this website as an easy way to archive work using mark up
+  instead of Word Press.</p>
+  <h3 id="section-8">28-02-2025</h3>
+  <p>Associate Chair, Research through Design track, Designing
+  Interactive Systems (DIS 2025).</p>
+  <h3 id="section-9">30-01-2025</h3>
+  <p>Submitted a grant proposal to the AHRC around AI literacy for
+  children in the family home.</p>
+  <h3 id="section-10">28-01-2025</h3>
+  <p>Began a sabbatical focused on designing and building tools to
+  support adopted children’s engagement with photo archives.</p>
+  <hr />
+  <script>
+    (function () {
+
+      const workItems = [
+        {
+          type: "image",
+          src: "media/current-projects/01.jpg",
+          title: "Photo Things",
+          text: "Tangible tools enabling young children to explore and display photographs in relation to their life stories. <a href=\"photo-things-v1.html\">See archive page for video →</a>"
+        },
+        {
+          type: "image",
+          src: "media/current-projects/04.jpg",
+          title: "Wheels — Interchangeable",
+          text: "A set of RFID-tagged wheels, each opening a different view of a family's digital photo archive — by person, date, place, or theme."
+        },
+        {
+          type: "image",
+          src: "media/current-projects/02.jpg",
+          title: "Wheels — Friends",
+          text: "Spinning the Friends wheel surfaces photos of the people closest to the child from a family's digital archive."
+        },
+        {
+          type: "image",
+          src: "media/current-projects/05.jpg",
+          title: "Lines",
+          text: "A three-metre physical tape that maps photographs against key events in early life."
+        }
+      ];
+
+      let index = 0;
+      let autoTimer = null;
+      const AUTO_INTERVAL = 4000; // ms between slides
+
+      const container = document.getElementById("work-media");
+      const caption = document.getElementById("work-caption");
+      const prev = document.querySelector(".prev");
+      const next = document.querySelector(".next");
+
+      if (!container || !caption || !prev || !next) return;
+
+      function render() {
+        const item = workItems[index];
+
+        // Preload the image first, then transition once it's ready
+        const preload = new Image();
+        preload.src = item.src;
+
+        function swap() {
+          container.classList.add("fade-out");
+          setTimeout(() => {
+            container.innerHTML = "";
+            const img = document.createElement("img");
+            img.src = item.src;
+            container.appendChild(img);
+            caption.innerHTML = "<em>" + item.title + "</em>" + item.text;
+            container.classList.remove("fade-out");
+          }, 500);
+        }
+
+        if (preload.complete) {
+          // Already cached — transition immediately
+          swap();
+        } else {
+          preload.onload = swap;
+          preload.onerror = swap; // swap anyway if image fails
+        }
+      }
+
+      function startAuto() {
+        stopAuto();
+        autoTimer = setInterval(() => {
+          // skip auto-advance if current item is a video that is playing
+          const vid = container.querySelector("video");
+          if (vid && !vid.paused) return;
+          index = (index + 1) % workItems.length;
+          render();
+        }, AUTO_INTERVAL);
+      }
+
+      function stopAuto() {
+        if (autoTimer) { clearInterval(autoTimer); autoTimer = null; }
+      }
+
+      prev.onclick = () => {
+        index = (index - 1 + workItems.length) % workItems.length;
+        render();
+        // restart timer so the slide the user just picked gets a full interval
+        startAuto();
+      };
+
+      next.onclick = () => {
+        index = (index + 1) % workItems.length;
+        render();
+        startAuto();
+      };
+
+      // Silently preload all images in the background
+      workItems.forEach(item => { if (item.type === "image") { new Image().src = item.src; } });
+
+      render();
+      startAuto();
+
+    })();
+  </script>
+</body>
+
+</html>

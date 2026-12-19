@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <title>Tommy Dylan - Design & Research Archive</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <style>
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      max-width: 46rem;
+      margin: 5rem auto;
+      padding: 0 2rem;
+      color: #111;
+      line-height: 1.65;
+      background-color: #fafafa;
+      background-image:
+        linear-gradient(rgba(0, 0, 0, 0.01) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 0, 0, 0.01) 1px, transparent 1px);
+      background-size: 8px 8px;
+    }
+
+    /* Headings */
+
+    h1 {
+      font-size: 1.9rem;
+      font-weight: 500;
+      margin: 0;
+      letter-spacing: -0.01em;
+      padding-bottom: 0.25rem;
+      border-bottom: 1px solid #e0e0e0;
+    }
+
+    .meta {
+      display: block;
+      margin-top: 0.5rem;
+      margin-bottom: 2.5rem;
+      font-size: 0.85rem;
+      line-height: 1.4;
+      color: #777;
+      letter-spacing: 0.04em;
+      text-transform: lowercase;
+    }
+
+    h2 {
+      font-size: 1rem;
+      font-weight: 500;
+      margin: 3rem 0 0.75rem 0;
+      color: #555;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    h3 {
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-top: 2.5rem;
+      margin-bottom: 0.25rem;
+      color: #777;
+      letter-spacing: 0.02em;
+    }
+
+    h2+h3 {
+      margin-top: 1.25rem;
+    }
+
+    h2+ul {
+      list-style: disc;
+      padding-left: 1.2rem;
+      margin-top: 0.75rem;
+    }
+
+    h2+ul li {
+      margin: 0.4rem 0;
+    }
+
+    /* Paragraphs */
+
+    p {
+      margin: 0.6rem 0 0.9rem 0;
+    }
+
+    hr {
+      border: none;
+      border-top: 1px solid #e0e0e0;
+      margin: 3rem 0;
+    }
+
+    /* Lists as quiet records */
+
+    ul {
+      list-style: none;
+      padding-left: 0;
+      margin: 0.75rem 0 1.5rem 0;
+    }
+
+    li {
+      margin: 0.35rem 0;
+    }
+
+    li::marker {
+      color: #c0c0c0;
+      font-size: 0.85em;
+    }
+
+    /* Links */
+
+    a {
+      color: inherit;
+      text-decoration: none;
+      border-bottom: 1px solid #ddd;
+    }
+
+    a:hover {
+      border-bottom-color: #999;
+    }
+
+    /* Subtle separation for long pages */
+
+    section {
+      margin-bottom: 3rem;
+    }
+
+    .ongoing-work {
+      margin: 2rem 0;
+    }
+
+    .work-display img,
+    .ongoing-work img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .work-display img,
+    .ongoing-work img,
+    .gallery img {
+      /*border: 2px solid rgba(0, 0, 0, 0.18); */
+      background: #fff;
+    }
+
+    .work-display video,
+    .gallery video {
+      width: 100%;
+      height: auto;
+      display: block;
+      /* border: 2px solid rgba(0, 0, 0, 0.18); */
+      background: #fff;
+    }
+
+    .work-caption {
+      margin-top: 0.75rem;
+      font-size: 0.95rem;
+      color: #444;
+    }
+
+    .work-caption em {
+      display: block;
+      font-style: normal;
+      font-weight: 500;
+      margin-bottom: 0.25rem;
+    }
+
+    #work-media {
+      transition: opacity 0.5s ease;
+      aspect-ratio: 1000 / 667;
+      background: #f0f0f0;
+    }
+
+    #work-media.fade-out {
+      opacity: 0;
+    }
+
+    #work-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gallery {
+      margin: 2rem 0;
+    }
+
+    .gallery img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Controls below image */
+    .gallery-controls {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 0.5rem;
+    }
+
+    /* Arrow buttons */
+    .gallery-controls button {
+      background: none;
+      border: none;
+      font-size: 1.2rem;
+      cursor: pointer;
+      color: #777;
+      padding: 0;
+    }
+
+    .gallery-controls button:hover {
+      color: #111;
+    }
+
+    .profile-wrap {
+      float: right;
+      margin: 0.25rem 0 1rem 1.5rem;
+    }
+
+    .profile {
+      width: 160px;
+      display: block;
+      opacity: 0.9;
+    }
+  </style>
+</head>
+
+<body>
+  $body$
+  <script>
+    (function () {
+
+      const workItems = [
+        {
+          type: "image",
+          src: "media/current-projects/01.jpg",
+          title: "Photo Things",
+          text: "Tangible tools enabling young children to explore and display photographs in relation to their life stories. <a href=\"photo-things-v1.html\">See archive page for video →</a>"
+        },
+        {
+          type: "image",
+          src: "media/current-projects/04.jpg",
+          title: "Wheels — Interchangeable",
+          text: "A set of RFID-tagged wheels, each opening a different view of a family's digital photo archive — by person, date, place, or theme."
+        },
+        {
+          type: "image",
+          src: "media/current-projects/02.jpg",
+          title: "Wheels — Friends",
+          text: "Spinning the Friends wheel surfaces photos of the people closest to the child from a family's digital archive."
+        },
+        {
+          type: "image",
+          src: "media/current-projects/05.jpg",
+          title: "Lines",
+          text: "A three-metre physical tape that maps photographs against key events in early life."
+        }
+      ];
+
+      let index = 0;
+      let autoTimer = null;
+      const AUTO_INTERVAL = 4000; // ms between slides
+
+      const container = document.getElementById("work-media");
+      const caption = document.getElementById("work-caption");
+      const prev = document.querySelector(".prev");
+      const next = document.querySelector(".next");
+
+      if (!container || !caption || !prev || !next) return;
+
+      function render() {
+        const item = workItems[index];
+
+        // Preload the image first, then transition once it's ready
+        const preload = new Image();
+        preload.src = item.src;
+
+        function swap() {
+          container.classList.add("fade-out");
+          setTimeout(() => {
+            container.innerHTML = "";
+            const img = document.createElement("img");
+            img.src = item.src;
+            container.appendChild(img);
+            caption.innerHTML = "<em>" + item.title + "</em>" + item.text;
+            container.classList.remove("fade-out");
+          }, 500);
+        }
+
+        if (preload.complete) {
+          // Already cached — transition immediately
+          swap();
+        } else {
+          preload.onload = swap;
+          preload.onerror = swap; // swap anyway if image fails
+        }
+      }
+
+      function startAuto() {
+        stopAuto();
+        autoTimer = setInterval(() => {
+          // skip auto-advance if current item is a video that is playing
+          const vid = container.querySelector("video");
+          if (vid && !vid.paused) return;
+          index = (index + 1) % workItems.length;
+          render();
+        }, AUTO_INTERVAL);
+      }
+
+      function stopAuto() {
+        if (autoTimer) { clearInterval(autoTimer); autoTimer = null; }
+      }
+
+      prev.onclick = () => {
+        index = (index - 1 + workItems.length) % workItems.length;
+        render();
+        // restart timer so the slide the user just picked gets a full interval
+        startAuto();
+      };
+
+      next.onclick = () => {
+        index = (index + 1) % workItems.length;
+        render();
+        startAuto();
+      };
+
+      // Silently preload all images in the background
+      workItems.forEach(item => { if (item.type === "image") { new Image().src = item.src; } });
+
+      render();
+      startAuto();
+
+    })();
+  </script>
+</body>
+
+</html>

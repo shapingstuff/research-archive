@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <title>$title$</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <style>
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      max-width: 46rem;
+      margin: 5rem auto;
+      padding: 0 2rem;
+      color: #111;
+      line-height: 1.65;
+      background-color: #fafafa;
+      background-image:
+        linear-gradient(rgba(0, 0, 0, 0.01) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 0, 0, 0.01) 1px, transparent 1px);
+      background-size: 8px 8px;
+    }
+
+    /* Navigation */
+
+    .back-link {
+      font-size: 0.85rem;
+      color: #666;
+      margin-bottom: 2rem;
+    }
+
+    .back-link a {
+      color: inherit;
+      text-decoration: none;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .back-link a:hover {
+      border-bottom-color: #999;
+    }
+
+    /* Headings */
+
+    h1 {
+      font-size: 1.9rem;
+      font-weight: 500;
+      margin: 0;
+      letter-spacing: -0.01em;
+      padding-bottom: 0.25rem;
+      border-bottom: 1px solid #e0e0e0;
+    }
+
+    .meta {
+      display: block;
+      margin-top: 0.5rem;
+      margin-bottom: 1.5rem;
+      font-size: 0.85rem;
+      line-height: 1.4;
+      color: #777;
+      letter-spacing: 0.04em;
+      text-transform: lowercase;
+    }
+
+    /* Sections */
+
+    .section {
+      margin-top: 1.75rem;
+    }
+
+    .label {
+      font-size: 0.8rem;
+      color: #666;
+      font-weight: 500;
+      margin-bottom: 0.25rem;
+    }
+
+    /* Media */
+
+    img,
+    video {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      margin: 2.5rem 0;
+    }
+
+    /* Lists */
+
+    .assets ul,
+    .links ul {
+      list-style: none;
+      padding-left: 0;
+      margin: 0;
+    }
+
+    .assets li,
+    .links li {
+      margin: 0.4rem 0;
+      font-size: 0.9rem;
+    }
+
+    /* Links */
+
+    a {
+      color: #111;
+      text-decoration: none;
+      border-bottom: 1px solid #ddd;
+    }
+
+    a:hover {
+      border-bottom-color: #999;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="back-link">
+    <a href="index.html">← archive</a>
+  </div>
+
+  <header>
+    <h1>$title$</h1>
+
+    <div class="meta">
+      $type$ · $year$
+      $if(period)$ · $period$ $endif$
+    </div>
+
+    $if(projects)$
+    <div class="section">
+      <span class="label">Associated with</span><br>
+      $for(projects)$
+        $projects$<br>
+      $endfor$
+    </div>
+    $endif$
+
+    $if(related-records)$
+    <div class="section">
+      <span class="label">Related records</span><br>
+      $for(related-records)$
+        <a href="$related-records$.html">$related-records$</a><br>
+      $endfor$
+    </div>
+    $endif$
+  </header>
+
+  $if(notes)$
+  <section class="section notes">
+    <div class="label">Notes</div>
+    <div>
+      $notes$
+    </div>
+  </section>
+  $endif$
+
+  <!-- Media (images / video) -->
+  $if(body)$
+  <section class="section">
+    $body$
+  </section>
+  $endif$
+
+  $if(additional-dissemination)$
+  <div class="section">
+    <span class="label">Additional dissemination</span><br>
+    $for(additional-dissemination)$
+      $additional-dissemination$<br>
+    $endfor$
+  </div>
+  $endif$
+
+  $if(assets)$
+  <section class="section assets">
+    <div class="label">Assets</div>
+    <ul>
+      $for(assets)$
+        <li><a href="files/$assets$">$assets$</a></li>
+      $endfor$
+    </ul>
+  </section>
+  $endif$
+
+  $if(links)$
+  <section class="section links">
+    <div class="label">External links</div>
+    <ul>
+      $for(links)$
+        <li><a href="$links.url$">$links.label$</a></li>
+      $endfor$
+    </ul>
+  </section>
+  $endif$
+
+</body>
+
+</html>
