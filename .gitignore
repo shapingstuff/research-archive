@@ -8,8 +8,3 @@ CLAUDE.md
 # Working files: PSDs, zips, raw images (keep off GitHub, move via cloud drive)
 editing documents/
 /*.jpg
-
-# Files over GitHub's 100 MB limit: compress or host elsewhere before adding
-site/build/media/current-projects/demo.mp4
-site/build/files/assets/playpolespictorial.pdf
-site/build/files/videos/radio-tuner-thing/01.mp4
