@@ -1,6 +1,6 @@
 # Tommy Dylan
 <div class="meta">
-  design & research archive · last updated 26 Jun 2026
+  design & research archive · last updated 20 Dec 2026
 </div>
 
 ## About Me
