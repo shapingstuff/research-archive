@@ -21,7 +21,13 @@ assets:
   - assets/playpolespictorial.pdf
 
 additional-dissemination:
+  - 2019 · DIS — Designing Interactive Systems, San Diego
   - 2019 · Exhibited during Digital Disruption at Northumbria University.
+
+links:
+  - url: https://dl.acm.org/doi/10.1145/3322276.3323693
+    label: DIS'19 Pictorial (ACM)
+
 ---
 
 ![](files/images/play-poles/01.jpg)
