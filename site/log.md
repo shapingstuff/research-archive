@@ -1,3 +1,6 @@
+### 19-12-2026
+Paper accepted to CHI 2027 as second author with Henry Collingham, contributing interaction design and prototyping ([Making History](https://henrycollingham.com/making-history)).
+
 ### 11-12-2026
 Exhibited and presented *Photo Things* (version two) at ThingsCon 2026, *Things That Care*, in Amsterdam.
 
