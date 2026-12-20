@@ -163,6 +163,15 @@
   </section>
   $endif$
 
+  $if(awards)$
+  <div class="section">
+    <span class="label">Awards</span><br>
+    $for(awards)$
+      $awards$<br>
+    $endfor$
+  </div>
+  $endif$
+
   $if(additional-dissemination)$
   <div class="section">
     <span class="label">Additional dissemination</span><br>
