@@ -1,3 +1,6 @@
+### 11-12-2026
+Exhibited and presented *Photo Things* (version two) at ThingsCon 2026, *Things That Care*, in Amsterdam.
+
 ### 25-06-2026
 Presented *Photo Things* at Interaction Design for Children (IDC 2026) in Brighton.
 
