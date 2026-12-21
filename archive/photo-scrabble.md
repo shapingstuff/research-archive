@@ -12,9 +12,6 @@ notes: >
 
 additional-dissemination:
   - Featured on Wired.com
-
-assets:
-  - theses/reframing-older-people-with-dementia-phd-thesis.pdf
 ---
 
 ![](files/videos/photo-scrabble/01.mp4)

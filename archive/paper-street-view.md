@@ -26,7 +26,6 @@ additional-dissemination:
 
 assets:
   - assets/psv-guidedtour.pdf
-  - theses/reframing-older-people-with-dementia-phd-thesis.pdf
 ---
 
 ![](files/videos/paper-street-view/01.mp4)
